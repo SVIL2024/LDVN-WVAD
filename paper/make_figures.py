@@ -26,6 +26,7 @@ def fig_main_results():
     series = [
         ("l1cmp_linear",      "Linear + anchor",  "#377eb8", "o-"),
         ("l1cmp_gru",         "GRU + anchor",     "#6baed6", "^-"),
+        ("l1cmp_lstm",        "LSTM + anchor",    "#ff7f00", "x-"),
         ("l1cmp_gru_bounded", "GRU (bounded state)", "#31a354", "v-"),
         ("l1cmp_transformer", "Transformer + anchor", "#984ea3", "d-"),
         ("l1_gate",           "LDVN (liquid)", "#e41a1c", "s-"),
@@ -161,6 +162,7 @@ def fig_decay():
     """Deployment-realistic graded teacher-confidence decay (UCF AUC / XD AP)."""
     series = [
         ("l1cmp_linear",      "Linear + anchor",  "#377eb8", "o-"),
+        ("l1cmp_lstm",        "LSTM + anchor",    "#ff7f00", "x-"),
         ("l1cmp_gru_bounded", "GRU (bounded state)", "#31a354", "v-"),
         ("l1cmp_transformer", "Transformer + anchor", "#984ea3", "d-"),
         ("l1_gate",           "LDVN (liquid)", "#e41a1c", "s-"),

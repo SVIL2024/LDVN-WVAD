@@ -94,7 +94,7 @@ class UnifiedScorer(nn.Module):
             nn.Linear(in_dim, d), nn.GELU(), nn.LayerNorm(d), nn.Dropout(drop))
 
         # Readout head with zero-init final layer -> starts at teacher.
-        if self.backbone in ("linear", "transformer", "gru", "gru_bounded"):
+        if self.backbone in ("linear", "transformer", "gru", "gru_bounded", "lstm"):
             out_dim = d
         else:
             out_dim = H
@@ -114,6 +114,10 @@ class UnifiedScorer(nn.Module):
             # the conductance/convex-combination dynamics of the liquid cell.
             self.temporal = nn.GRU(d, d, batch_first=True)
             self.state_bound = float(cfg.get("state_bound", 1.077))
+        elif self.backbone == "lstm":
+            # Capacity-matched gated recurrent control: same hidden width and
+            # protocol as the GRU row (unbounded additive cell state, no clip).
+            self.temporal = nn.LSTM(d, d, batch_first=True)
         elif self.backbone == "transformer":
             layer = nn.TransformerEncoderLayer(
                 d_model=d, nhead=int(cfg.get("nhead", 4)), dim_feedforward=2 * d,
@@ -175,6 +179,8 @@ class UnifiedScorer(nn.Module):
         elif self.backbone == "transformer":
             h = self.temporal(z)
         elif self.backbone == "gru":
+            h, _ = self.temporal(z)
+        elif self.backbone == "lstm":
             h, _ = self.temporal(z)
         elif self.backbone == "gru_bounded":
             # Step through the same GRU with a hard per-step state bound.

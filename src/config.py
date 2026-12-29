@@ -105,7 +105,7 @@ parser.add_argument("--gate-l1", type=float, default=0.0,
                     help="sparsity penalty on auxiliary evidence gates (encourages "
                          "closing channels whose evidence does not help)")
 # ---------- unified same-protocol comparison harness ----------
-parser.add_argument("--backbone", choices=["linear", "gru", "gru_bounded",
+parser.add_argument("--backbone", choices=["linear", "gru", "gru_bounded", "lstm",
                                            "transformer", "ltc_ncp", "ltc_fc"],
                     default="ltc_ncp",
                     help="temporal operator in the unified comparison harness")

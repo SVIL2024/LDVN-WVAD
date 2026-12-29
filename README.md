@@ -1,6 +1,6 @@
 # LDVN: Teacher-Anchored Liquid Networks with Bounded-State Robustness for Video Anomaly Detection
 
-> Code repository: https://github.com/user/LDVN-WVAD
+> Code repository: https://github.com/SVIL2024/LDVN-WVAD
 
 Official implementation of **LDVN (Liquid Dynamics VAD Network)** for weakly
 supervised video anomaly detection (WSVAD). LDVN pairs a conductance-based
@@ -64,7 +64,7 @@ For XD-Violence, change `--dataset=xd` (and `--tag=ldvn_xd`). See
 
 ## Evaluation
 
-Same-protocol backbone comparison (linear / GRU / GRU-bounded / Transformer /
+Same-protocol backbone comparison (linear / GRU / LSTM / GRU-bounded / Transformer /
 LTC+NCP), structured teacher corruptions (blackout, decay, burst, shift),
 bounded-state bound verification, design-prescription sweep, and deployment
 predict-then-verify are all driven by the scripts in `src/`:
